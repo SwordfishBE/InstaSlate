@@ -1,5 +1,5 @@
 plugins {
-    // 26.2 release: Minecraft is unobfuscated. Loom 1.17 + Gradle 9.5 are required.
+    // 26.3 release: Minecraft is unobfuscated. Loom 1.17 + Gradle 9.5 are required.
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
