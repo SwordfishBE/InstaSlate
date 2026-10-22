@@ -1,5 +1,5 @@
 plugins {
-    // 26.3 release: Minecraft is unobfuscated. Loom 1.17 + Gradle 9.5 are required.
+    // Minecraft 26.3 uses unobfuscated Mojang names.
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
@@ -19,6 +19,14 @@ loom {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
         }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'instaslate_test'
+        enableClientGameTests = false
     }
 }
 

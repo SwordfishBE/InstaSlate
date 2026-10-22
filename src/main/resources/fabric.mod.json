@@ -24,6 +24,7 @@
       "net.instaslate.client.InstaSlateModMenuIntegration"
     ]
   },
+  "mixins": ["instaslate.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19.5",
     "fabric-api": "*",
