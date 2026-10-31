@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Set;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.Version;
+import net.fabricmc.loader.impl.game.minecraft.McVersionLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +30,25 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 
 public class ToolBoostTests {
+    @GameTest
+    public void snapshotCompatibilityBounds(GameTestHelper helper) throws Exception {
+        var dependency = FabricLoader.getInstance().getModContainer(InstaSlate.MOD_ID).orElseThrow()
+                .getMetadata().getDependencies().stream()
+                .filter(value -> value.getModId().equals("minecraft")).findFirst().orElseThrow();
+        for (String id : List.of("26.4-snapshot-6", "26.4-snapshot-7", "26.4-snapshot-10",
+                "26.4-pre-1", "26.4-rc-1", "26.4")) {
+            Version normalized = Version.parse(McVersionLookup.normalizeVersion(id, McVersionLookup.getRelease(id)));
+            helper.assertTrue(dependency.matches(normalized), "Metadata must accept " + id);
+        }
+        for (String id : List.of("26.3", "26.4-snapshot-5", "26.4.1", "26.5-snapshot-1", "26.5")) {
+            Version normalized = Version.parse(McVersionLookup.normalizeVersion(id, McVersionLookup.getRelease(id)));
+            helper.assertFalse(dependency.matches(normalized), "Metadata must reject " + id);
+        }
+        helper.assertTrue(UpdateChecker.currentMinecraftVersion().orElseThrow().equals("26.4-snapshot-6"),
+                "Modrinth must receive the raw snapshot ID, not Loader's normalized alpha version");
+        helper.succeed();
+    }
+
     @GameTest
     public void creativePacketRoundTripsRestore(GameTestHelper helper) {
         for (int variant = 0; variant < 4; variant++) {

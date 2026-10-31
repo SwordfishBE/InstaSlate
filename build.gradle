@@ -1,5 +1,5 @@
 plugins {
-    // Minecraft 26.3 uses unobfuscated Mojang names.
+    // Minecraft 26.4 snapshots use unobfuscated Mojang names.
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
@@ -66,9 +66,8 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
