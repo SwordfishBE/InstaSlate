@@ -43,7 +43,7 @@ public class ClothNoticeClientTest implements FabricClientGameTest {
         context.runOnClient(client -> {
             var button = client.gui.screen().children().stream().filter(Button.class::isInstance)
                     .map(Button.class::cast).findFirst().orElseThrow();
-            button.onPress(new KeyEvent(257, 0, 0));
+            button.onPress(new KeyEvent(257, 0, 0, false));
             if (client.gui.screen() != parent) {
                 throw new AssertionError("Notice confirmation must return to its parent screen");
             }

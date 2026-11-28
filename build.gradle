@@ -30,6 +30,11 @@ fabricApi {
     }
 }
 
+loom.runs.named('gameTest') {
+    runDir "build/run/gameTest-${project.minecraft_version}"
+    vmArg "-Dinstaslate.test.minecraftVersion=${project.minecraft_version}"
+}
+
 repositories {
     mavenCentral()
     maven { url = 'https://maven.terraformersmc.com/releases/' }

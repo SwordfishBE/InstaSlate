@@ -44,7 +44,8 @@ public class ToolBoostTests {
             Version normalized = Version.parse(McVersionLookup.normalizeVersion(id, McVersionLookup.getRelease(id)));
             helper.assertFalse(dependency.matches(normalized), "Metadata must reject " + id);
         }
-        helper.assertTrue(UpdateChecker.currentMinecraftVersion().orElseThrow().equals("26.4-snapshot-6"),
+        helper.assertTrue(UpdateChecker.currentMinecraftVersion().orElseThrow()
+                        .equals(System.getProperty("instaslate.test.minecraftVersion")),
                 "Modrinth must receive the raw snapshot ID, not Loader's normalized alpha version");
         helper.succeed();
     }
