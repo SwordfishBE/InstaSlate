@@ -36,11 +36,11 @@ public class ToolBoostTests {
                 .getMetadata().getDependencies().stream()
                 .filter(value -> value.getModId().equals("minecraft")).findFirst().orElseThrow();
         for (String id : List.of("26.4-snapshot-6", "26.4-snapshot-7", "26.4-snapshot-10",
-                "26.4-pre-1", "26.4-rc-1", "26.4")) {
+                "26.4-pre-1", "26.4-rc-1", "26.4", "26.4.1-rc-1", "26.4.1")) {
             Version normalized = Version.parse(McVersionLookup.normalizeVersion(id, McVersionLookup.getRelease(id)));
             helper.assertTrue(dependency.matches(normalized), "Metadata must accept " + id);
         }
-        for (String id : List.of("26.3", "26.4-snapshot-5", "26.4.1", "26.5-snapshot-1", "26.5")) {
+        for (String id : List.of("26.3", "26.4-snapshot-5", "26.4.2", "26.5-snapshot-1", "26.5")) {
             Version normalized = Version.parse(McVersionLookup.normalizeVersion(id, McVersionLookup.getRelease(id)));
             helper.assertFalse(dependency.matches(normalized), "Metadata must reject " + id);
         }
